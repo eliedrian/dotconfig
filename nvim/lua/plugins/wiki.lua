@@ -5,7 +5,12 @@ return {
 	init = function() 
 			vim.g.vimwiki_list = {{
 					path = '~/vimwiki',
+					syntax = 'markdown',
+					listsyms = ' ○◐●✓',
+					auto_toc = 1,
+					auto_diary_index = 1,
 			}}
+			vim.g.vimwiki_global_ext = 0
 	end,
 	config = function()
 			local vimwiki_group = vim.api.nvim_create_augroup('vimwiki_group', { clear = true })

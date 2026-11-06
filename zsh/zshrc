@@ -85,8 +85,8 @@ cdt() { builtin cd $(mktemp -d) }
 # place dictionary files (dict.dz, ifo, idx) in /usr/share/stardict/dic
 define() {
 	sdcv -n --utf8-output --color "$@" 2>&1 | \
-	fold --width=$(tput cols) | \
-	less --quit-if-one-screen -RX
+		fold --width=$(tput cols) -s | \
+		less --quit-if-one-screen -RX
 }
 
 # do ls after cd

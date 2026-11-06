@@ -295,6 +295,8 @@ client.focused #59a73e #59a73e #ffffff
 client.focused_inactive #4c3363 #4c3363 #ffffff
 client.unfocused #4c3363 #4c3363 #ffffff
 
+for_window [app_id="floating_define"] floating enable, resize set 570 380
+
 # grimshot
 bindsym $mod+Shift+s exec ~/.config/sway/grimshot copy area
 

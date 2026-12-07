@@ -29,8 +29,6 @@ export EDITOR=nvim
 
 export BROWSER=mozilla
 
-export NOTMUCH_CONFIG=~/.config/notmuch/config
-
 export LESS=-Ri
 
 export XDG_CONFIG_HOME=$HOME/.config

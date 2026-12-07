@@ -1,110 +1,46 @@
-# Global configuration section
-#   Values here are used as defaults for any following Channel section that
-#   doesn't specify them.
-Expunge Both
 Create Both
-Sync Full
+Expunge Both
 SyncState *
+CopyArrivalDate yes
 
-# More sections follow
-#
-# !!!! Note that empty lines delimit sections !!!!
-
-
-# Fetch password from gnome-keyring:
-#PassCmd "gnome-keyring-query get mail_pw"
-# Fetch password from .netrc:
-#PassCmd "sed -n -e 's,^machine work\\.host\\.com login tehuser password \\(.*\\),\\1,p' < $HOME/.netrc"
-# Fetch password from a gpg-encrypted file:
-#PassCmd "gpg --quiet --for-your-eyes-only --decrypt $HOME/imappassword.gpg"
-# Fetch password from pwmd (http://pwmd.sourceforge.net/):
-#PassCmd "echo -ne 'GET myIsp\\tpassword' | pwmc datafile"
-
-MaildirStore personal-local
-Path ~/.mail/personal/
-Inbox ~/.mail/personal/Inbox
+MaildirStore up-local
+Path ~/.mail/up/
+Inbox ~/.mail/up/INBOX
 SubFolders Verbatim
 
-IMAPStore personal-remote
+IMAPStore up-remote
 Host imap.gmail.com
-UserCmd "cat ~/.mail/personal-username"
-PassCmd "pass $(cat ~/.mail/personal-username)"
+Port 993
 TLSType IMAPS
+UserCmd "echo $(< ~/.mail/up-username)"
+PassCmd "pass $(< ~/.mail/up-username)"
 Timeout 120
+PipelineDepth 50
 
-Channel personal-inbox
-Far :personal-remote:INBOX
-Near :personal-local:Inbox
+Channel up-archive
+Far :up-remote:"[Gmail]/All Mail"
+Near :up-local:"All Mail"
 
-Channel personal-sent
-Far :personal-remote:"[Gmail]/Sent Mail"
-Near :personal-local:Sent
+Channel up-inbox
+Far :up-remote:INBOX
+Near :up-local:INBOX
 
-Channel personal-spam
-Far :personal-remote:"[Gmail]/Spam"
-Near :personal-local:Spam
+Channel up-spam
+Far :up-remote:"[Gmail]/Spam"
+Near :up-local:Spam
 
-Channel personal-trash
-Far :personal-remote:"[Gmail]/Trash"
-Near :personal-local:Trash
+Channel up-trash
+Far :up-remote:"[Gmail]/Trash"
+Near :up-local:Trash
 
-Channel personal-drafts
-Far :personal-remote:"[Gmail]/Drafts"
-Near :personal-local:Drafts
+Channel up-drafts
+Far :up-remote:"[Gmail]/Drafts"
+Near :up-local:Drafts
 
-Channel personal-reference
-Far :personal-remote:Reference
-Near :personal-local:Reference
-
-Group personal
-Channel personal-drafts
-Channel personal-inbox
-Channel personal-reference
-Channel personal-sent
-Channel personal-spam
-Channel personal-trash
-
-MaildirStore upmail-local
-Path ~/.mail/upmail/
-Inbox ~/.mail/upmail/INBOX
-SubFolders Verbatim
-
-IMAPStore upmail-remote
-Host imap.gmail.com
-UserCmd "cat ~/.mail/upmail-username"
-PassCmd "pass $(cat ~/.mail/upmail-username)"
-TLSType IMAPS
-Timeout 120
-
-Channel upmail-inbox
-Far :upmail-remote:INBOX
-Near :upmail-local:Inbox
-
-Channel upmail-sent
-Far :upmail-remote:"[Gmail]/Sent Mail"
-Near :upmail-local:Sent
-
-Channel upmail-reference
-Far :upmail-remote:Reference
-Near :upmail-local:Reference
-
-Channel upmail-spam
-Far :upmail-remote:"[Gmail]/Spam"
-Near :upmail-local:Spam
-
-Channel upmail-trash
-Far :upmail-remote:"[Gmail]/Trash"
-Near :upmail-local:Trash
-
-Channel upmail-drafts
-Far :upmail-remote:"[Gmail]/Drafts"
-Near :upmail-local:Drafts
-
-Group upmail
-Channel upmail-drafts
-Channel upmail-inbox
-Channel upmail-reference
-Channel upmail-sent
-Channel upmail-spam
-Channel upmail-trash
+Group up
+Channel up-archive
+Channel up-inbox
+Channel up-drafts
+Channel up-spam
+Channel up-trash
 
